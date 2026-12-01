@@ -29,8 +29,37 @@ jobs:
           mkdir -p build
           gcc main.c model.c view.c controller.c -o build/PongGame.exe -std=c11 -Wall -Wextra -I /ucrt64/include -L /ucrt64/lib -lraylib -lopengl32 -lgdi32 -lwinmm
 
-      - name: Upload compiled game
+      - name: Prepare game package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package\assets | Out-Null
+
+          Copy-Item build\PongGame.exe package\
+          Copy-Item assets\image package\assets\ -Recurse
+          Copy-Item assets\music package\assets\ -Recurse
+
+          @"
+          GALACTIC PONG
+
+          A cosmic-themed Pong game developed in C using Raylib.
+
+          HOW TO PLAY
+          - Double-click PongGame.exe to launch the game.
+          - Follow the controls displayed in the game.
+
+          REQUIREMENTS
+          - Windows
+          - No GCC, Raylib or VS Code installation required.
+
+          "@ | Set-Content package\README.txt
+
+      - name: Create ZIP package
+        shell: pwsh
+        run: |
+          Compress-Archive -Path package\* -DestinationPath Galactic-Pong-Windows.zip -Force
+
+      - name: Upload game package
         uses: actions/upload-artifact@v4
         with:
           name: Galactic-Pong-Windows
-          path: build/PongGame.exe
+          path: Galactic-Pong-Windows.zip
