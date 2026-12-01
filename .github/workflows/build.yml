@@ -36,7 +36,7 @@ jobs:
           ldd build/PongGame.exe | awk '$2=="=>" && $3 ~ /^\/ucrt64\/bin\// {print $3} $1 ~ /^\/ucrt64\/bin\// {print $1}' | while read dll; do
             cp "$dll" package/
           done
-          
+
       - name: Prepare game package
         shell: pwsh
         run: |
@@ -61,13 +61,8 @@ jobs:
 
           "@ | Set-Content package\README.txt
 
-      - name: Create ZIP package
-        shell: pwsh
-        run: |
-          Compress-Archive -Path package\* -DestinationPath Galactic-Pong-Windows.zip -Force
-
       - name: Upload game package
         uses: actions/upload-artifact@v4
         with:
           name: Galactic-Pong-Windows
-          path: Galactic-Pong-Windows.zip
+          path: package/
