@@ -27,7 +27,7 @@ jobs:
         shell: msys2 {0}
         run: |
           mkdir -p build
-          gcc main.c model.c view.c controller.c -o build/PongGame.exe -std=c11 -Wall -Wextra -I /ucrt64/include -L /ucrt64/lib -static -lraylib -lopengl32 -lgdi32 -lwinmm
+          gcc main.c model.c view.c controller.c -o build/PongGame.exe -std=c11 -Wall -Wextra -I /ucrt64/include -L /ucrt64/lib -static -lraylib -lglfw3 -lopengl32 -lgdi32 -lwinmm
 
       - name: Prepare game package
         shell: pwsh
