@@ -1,0 +1,92 @@
+name: Galactic Pong - CI
+
+on:
+  push:
+    branches:
+      - dev
+  pull_request:
+    branches:
+      - dev
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install GCC and Raylib
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-raylib
+
+      - name: Compile the game
+        shell: msys2 {0}
+        run: |
+          mkdir -p build
+          gcc main.c model.c view.c controller.c -o build/PongGame.exe -std=c11 -Wall -Wextra -mwindows -I /ucrt64/include -L /ucrt64/lib -lraylib -lopengl32 -lgdi32 -lwinmm
+
+      - name: Prepare package directory
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package\assets | Out-Null
+
+      - name: Copy required DLLs
+        shell: msys2 {0}
+        run: |
+          mkdir -p package
+          ldd build/PongGame.exe | awk '$2=="=>" && $3 ~ /^\/ucrt64\/bin\// {print $3} $1 ~ /^\/ucrt64\/bin\// {print $1}' | while read dll; do
+            cp "$dll" package/
+          done
+
+      - name: Prepare game package
+        shell: pwsh
+        run: |
+          Copy-Item build\PongGame.exe package\
+          Copy-Item assets\image package\assets\ -Recurse
+          Copy-Item assets\music package\assets\ -Recurse
+
+          @"
+          GALACTIC PONG
+
+          A cosmic-themed Pong game developed in C using Raylib.
+
+          HOW TO PLAY
+          - Double-click PongGame.exe to launch the game.
+          - Follow the controls displayed in the game.
+
+          REQUIREMENTS
+          - Windows
+          - No GCC, Raylib or VS Code installation required.
+
+          "@ | Set-Content package\README.txt
+
+      - name: Create release ZIP
+        if: github.event_name == 'push'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path package\* -DestinationPath Galactic-Pong-Windows.zip -Force
+
+      - name: Upload CI Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Galactic-Pong-Windows
+          path: package/
+
+      - name: Publish Latest Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Galactic Pong - Latest
+          body: |
+            Latest automatically generated version of Galactic Pong for Windows.
+          files: Galactic-Pong-Windows.zip
+          overwrite_files: true
+          make_latest: false
