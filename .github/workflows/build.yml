@@ -8,6 +8,9 @@ on:
     branches:
       - dev
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -29,6 +32,11 @@ jobs:
           mkdir -p build
           gcc main.c model.c view.c controller.c -o build/PongGame.exe -std=c11 -Wall -Wextra -mwindows -I /ucrt64/include -L /ucrt64/lib -lraylib -lopengl32 -lgdi32 -lwinmm
 
+      - name: Prepare package directory
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package\assets | Out-Null
+
       - name: Copy required DLLs
         shell: msys2 {0}
         run: |
@@ -40,8 +48,6 @@ jobs:
       - name: Prepare game package
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path package\assets | Out-Null
-
           Copy-Item build\PongGame.exe package\
           Copy-Item assets\image package\assets\ -Recurse
           Copy-Item assets\music package\assets\ -Recurse
@@ -61,8 +67,26 @@ jobs:
 
           "@ | Set-Content package\README.txt
 
-      - name: Upload game package
+      - name: Create release ZIP
+        if: github.event_name == 'push'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path package\* -DestinationPath Galactic-Pong-Windows.zip -Force
+
+      - name: Upload CI Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Galactic-Pong-Windows
           path: package/
+
+      - name: Publish Latest Release
+        if: github.event_name == 'push'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Galactic Pong - Latest
+          body: |
+            Latest automatically generated version of Galactic Pong for Windows.
+          files: Galactic-Pong-Windows.zip
+          overwrite_files: true
+          make_latest: false
