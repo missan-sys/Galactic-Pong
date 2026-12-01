@@ -1,0 +1,22 @@
+# VS Code generated build
+/build/PongGame.exe
+
+# Object files
+*.o
+
+# Code::Blocks
+*.cbp
+*.layout
+*.depend
+
+# Debug and Release build directories
+Debug/
+Release/
+
+# Temporary and log files
+*.log
+*.tmp
+
+# Windows system files
+Thumbs.db
+Desktop.ini

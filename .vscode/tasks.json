@@ -1,0 +1,48 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Pong Game",
+            "type": "process",
+            "command": "D:\\MesBibliotheques\\raylib\\w64devkit\\bin\\gcc.exe",
+            "args": [
+                "main.c",
+                "model.c",
+                "view.c",
+                "controller.c",
+                "-o",
+                "build\\PongGame.exe",
+                "-std=c11",
+                "-Wall",
+                "-Wextra",
+                "-I",
+                "D:\\MesBibliotheques\\raylib\\raylib\\src",
+                "-L",
+                "D:\\MesBibliotheques\\raylib\\w64devkit\\lib",
+                "-lraylib",
+                "-lopengl32",
+                "-lgdi32",
+                "-lwinmm"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Run Pong Game",
+            "type": "process",
+            "command": "${workspaceFolder}\\build\\PongGame.exe",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build Pong Game",
+            "dependsOrder": "sequence",
+            "problemMatcher": []
+        }
+    ]
+}

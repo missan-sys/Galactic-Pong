@@ -1,0 +1,19 @@
+{
+    "configurations": [
+        {
+            "name": "PongGame",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "D:/MesBibliotheques/raylib/raylib/src"
+            ],
+            "defines": [
+                "_WIN32",
+                "PLATFORM_DESKTOP"
+            ],
+            "compilerPath": "D:/MesBibliotheques/raylib/w64devkit/bin/gcc.exe",
+            "cStandard": "c11",
+            "intelliSenseMode": "windows-gcc-x64"
+        }
+    ],
+    "version": 4
+}
