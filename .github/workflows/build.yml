@@ -23,12 +23,20 @@ jobs:
           update: true
           install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-raylib
 
-      - name: Compile the game (static linking)
+      - name: Compile the game
         shell: msys2 {0}
         run: |
           mkdir -p build
-          gcc main.c model.c view.c controller.c -o build/PongGame.exe -std=c11 -Wall -Wextra -I /ucrt64/include -L /ucrt64/lib -static -lraylib -lglfw3 -lopengl32 -lgdi32 -lwinmm
+          gcc main.c model.c view.c controller.c -o build/PongGame.exe -std=c11 -Wall -Wextra -I /ucrt64/include -L /ucrt64/lib -lraylib -lopengl32 -lgdi32 -lwinmm
 
+      - name: Copy required DLLs
+        shell: msys2 {0}
+        run: |
+          mkdir -p package
+          ldd build/PongGame.exe | awk '$2=="=>" && $3 ~ /^\/ucrt64\/bin\// {print $3} $1 ~ /^\/ucrt64\/bin\// {print $1}' | while read dll; do
+            cp "$dll" package/
+          done
+          
       - name: Prepare game package
         shell: pwsh
         run: |
