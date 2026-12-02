@@ -69,6 +69,13 @@ jobs:
 
           "@ | Set-Content package\README.txt
 
+      - name: Update latest tag
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        shell: pwsh
+        run: |
+          git tag -f latest $env:GITHUB_SHA
+          git push origin refs/tags/latest --force
+          
       - name: Create release ZIP
         if: github.event_name == 'push'
         shell: pwsh
