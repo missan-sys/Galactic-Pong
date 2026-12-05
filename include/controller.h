@@ -4,6 +4,13 @@
 #include "model.h"
 
 void HandleGameLogic(GameState *state, GameScreen currentScreen);
-void HandleInput(GameState *state, GameScreen *currentScreen, bool *pause, Music music);
+
+void HandleInput(
+    GameState *state,
+    GameScreen *currentScreen,
+    bool *pause,
+    Music music,
+    int *selectedMode
+);
 
 #endif

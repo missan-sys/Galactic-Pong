@@ -3,6 +3,15 @@
         {
             "name": "PongGame",
             "includePath": [
+                "${workspaceFolder}/include",
+                "${workspaceFolder}/colors",
+                "${workspaceFolder}/interfaces/title",
+                "${workspaceFolder}/interfaces/how_to_play",
+                "${workspaceFolder}/interfaces/mode_selection",
+                "${workspaceFolder}/interfaces/level_selection",
+                "${workspaceFolder}/interfaces/gameplay",
+                "${workspaceFolder}/interfaces/pause",
+                "${workspaceFolder}/interfaces/end_screen",
                 "${workspaceFolder}/**",
                 "D:/MesBibliotheques/raylib/raylib/src"
             ],

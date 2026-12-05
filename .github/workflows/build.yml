@@ -32,7 +32,7 @@ jobs:
         shell: msys2 {0}
         run: |
           mkdir -p build
-          gcc main.c model.c view.c controller.c -o build/PongGame.exe -std=c11 -Wall -Wextra -mwindows -I /ucrt64/include -L /ucrt64/lib -lraylib -lopengl32 -lgdi32 -lwinmm
+          gcc main.c src/model.c src/view.c src/controller.c colors/colors.c -o build/PongGame.exe -std=c11 -Wall -Wextra -mwindows -I include -I colors -I /ucrt64/include -L /ucrt64/lib -lraylib -lopengl32 -lgdi32 -lwinmm
 
       - name: Prepare package directory
         shell: pwsh
@@ -75,9 +75,9 @@ jobs:
         run: |
           git tag -f latest $env:GITHUB_SHA
           git push origin refs/tags/latest --force
-          
+
       - name: Create release ZIP
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: pwsh
         run: |
           Compress-Archive -Path package\* -DestinationPath Galactic-Pong-Windows.zip -Force
@@ -89,7 +89,7 @@ jobs:
           path: package/
 
       - name: Publish Latest Release
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
