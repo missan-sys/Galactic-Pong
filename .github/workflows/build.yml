@@ -18,8 +18,16 @@ jobs:
     runs-on: windows-latest
 
     steps:
+      # ==========================================
+      # CHECKOUT
+      # ==========================================
+
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      # ==========================================
+      # INSTALL GCC AND RAYLIB
+      # ==========================================
 
       - name: Install GCC and Raylib
         uses: msys2/setup-msys2@v2
@@ -28,29 +36,79 @@ jobs:
           update: true
           install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-raylib
 
+      # ==========================================
+      # COMPILE GAME
+      # ==========================================
+
       - name: Compile the game
         shell: msys2 {0}
         run: |
           mkdir -p build
-          gcc main.c model.c view.c controller.c -o build/PongGame.exe -std=c11 -Wall -Wextra -mwindows -I /ucrt64/include -L /ucrt64/lib -lraylib -lopengl32 -lgdi32 -lwinmm
+
+          gcc main.c \
+            src/model.c \
+            src/controller.c \
+            colors/colors.c \
+            interfaces/title/title.c \
+            interfaces/how_to_play/how_to_play.c \
+            interfaces/mode_selection/mode_selection.c \
+            interfaces/level_selection/level_selection.c \
+            interfaces/gameplay/gameplay.c \
+            interfaces/pause/pause.c \
+            interfaces/end_screen/end_screen.c \
+            -o build/PongGame.exe \
+            -std=c11 \
+            -Wall -Wextra \
+            -mwindows \
+            -I include \
+            -I colors \
+            -I interfaces/title \
+            -I interfaces/how_to_play \
+            -I interfaces/mode_selection \
+            -I interfaces/level_selection \
+            -I interfaces/gameplay \
+            -I interfaces/pause \
+            -I interfaces/end_screen \
+            -I /ucrt64/include \
+            -L /ucrt64/lib \
+            -lraylib \
+            -lopengl32 \
+            -lgdi32 \
+            -lwinmm
+
+      # ==========================================
+      # PREPARE PACKAGE DIRECTORY
+      # ==========================================
 
       - name: Prepare package directory
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path package\assets | Out-Null
 
+      # ==========================================
+      # COPY REQUIRED DLLS
+      # ==========================================
+
       - name: Copy required DLLs
         shell: msys2 {0}
         run: |
           mkdir -p package
-          ldd build/PongGame.exe | awk '$2=="=>" && $3 ~ /^\/ucrt64\/bin\// {print $3} $1 ~ /^\/ucrt64\/bin\// {print $1}' | while read dll; do
+
+          ldd build/PongGame.exe |
+          awk '$2=="=>" && $3 ~ /^\/ucrt64\/bin\// {print $3} $1 ~ /^\/ucrt64\/bin\// {print $1}' |
+          while read dll; do
             cp "$dll" package/
           done
+
+      # ==========================================
+      # PREPARE GAME PACKAGE
+      # ==========================================
 
       - name: Prepare game package
         shell: pwsh
         run: |
           Copy-Item build\PongGame.exe package\
+
           Copy-Item assets\image package\assets\ -Recurse
           Copy-Item assets\music package\assets\ -Recurse
 
@@ -69,18 +127,30 @@ jobs:
 
           "@ | Set-Content package\README.txt
 
+      # ==========================================
+      # UPDATE LATEST TAG
+      # ==========================================
+
       - name: Update latest tag
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: pwsh
         run: |
           git tag -f latest $env:GITHUB_SHA
           git push origin refs/tags/latest --force
-          
+
+      # ==========================================
+      # CREATE RELEASE ZIP
+      # ==========================================
+
       - name: Create release ZIP
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         shell: pwsh
         run: |
           Compress-Archive -Path package\* -DestinationPath Galactic-Pong-Windows.zip -Force
+
+      # ==========================================
+      # UPLOAD CI ARTIFACT
+      # ==========================================
 
       - name: Upload CI Artifact
         uses: actions/upload-artifact@v4
@@ -88,8 +158,12 @@ jobs:
           name: Galactic-Pong-Windows
           path: package/
 
+      # ==========================================
+      # PUBLISH LATEST RELEASE
+      # ==========================================
+
       - name: Publish Latest Release
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
