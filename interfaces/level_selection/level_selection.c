@@ -57,61 +57,53 @@ static void DrawGalaxyAtmosphere(int width, int height)
 
     // LEFT: green territory
     DrawCircleGradient(
-        (int)(width * 0.08f + sinf(time * 0.12f) * 12),
-        (int)(height * 0.48f),
+        (Vector2){(int)(width * 0.08f + sinf(time * 0.12f) * 12), (int)(height * 0.48f)},
         height * 0.72f,
         (Color){0, 125, 65, 85},
         (Color){0, 65, 45, 0});
 
     DrawCircleGradient(
-        (int)(width * 0.25f),
-        (int)(height * 0.80f),
+        (Vector2){(int)(width * 0.25f), (int)(height * 0.80f)},
         height * 0.48f,
         (Color){25, 180, 85, 55},
         (Color){10, 75, 45, 0});
 
     // GREEN -> GOLD transition
     DrawCircleGradient(
-        (int)(width * 0.35f),
-        (int)(height * 0.50f),
+        (Vector2){(int)(width * 0.35f), (int)(height * 0.50f)},
         height * 0.55f,
         (Color){105, 125, 30, 45},
         (Color){100, 75, 15, 0});
 
     // CENTER: golden battlefield
     DrawCircleGradient(
-        (int)(width * 0.50f),
-        (int)(height * 0.48f),
+        (Vector2){(int)(width * 0.50f), (int)(height * 0.48f)},
         height * 0.72f,
         (Color){165, 85, 15, 65},
         (Color){100, 45, 10, 0});
 
     DrawCircleGradient(
-        (int)(width * 0.50f),
-        (int)(height * 0.08f),
+        (Vector2){(int)(width * 0.50f), (int)(height * 0.08f)},
         height * 0.42f,
         (Color){255, 160, 25, 45},
         (Color){150, 65, 10, 0});
 
     // GOLD -> RED transition
     DrawCircleGradient(
-        (int)(width * 0.66f),
-        (int)(height * 0.50f),
+        (Vector2){(int)(width * 0.66f), (int)(height * 0.50f)},
         height * 0.55f,
         (Color){190, 75, 20, 45},
         (Color){100, 25, 20, 0});
 
     // RIGHT: red territory
     DrawCircleGradient(
-        (int)(width * 0.96f + cosf(time * 0.10f) * 10),
-        (int)(height * 0.46f),
+        (Vector2){(int)(width * 0.96f + cosf(time * 0.10f) * 10), (int)(height * 0.46f)},
         height * 0.72f,
         (Color){155, 12, 35, 90},
         (Color){80, 5, 25, 0});
 
     DrawCircleGradient(
-        (int)(width * 0.80f),
-        (int)(height * 0.88f),
+        (Vector2){(int)(width * 0.80f), (int)(height * 0.88f)},
         height * 0.48f,
         (Color){190, 20, 35, 55},
         (Color){80, 5, 20, 0});
@@ -134,15 +126,13 @@ static void DrawNebulaCloud(float x, float y,
     Vector2 center = {x + movement, y};
 
     DrawCircleGradient(
-        (int)center.x,
-        (int)center.y,
+        (Vector2){(int)center.x, (int)center.y},
         radius * pulse,
         ColorAlpha(color, 0.16f),
         ColorAlpha(color, 0.0f));
 
     DrawCircleGradient(
-        (int)(center.x - radius * 0.25f),
-        (int)(center.y + radius * 0.12f),
+        (Vector2){(int)(center.x - radius * 0.25f), (int)(center.y + radius * 0.12f)},
         radius * 0.55f,
         ColorAlpha(color, 0.12f),
         ColorAlpha(color, 0.0f));
@@ -276,13 +266,13 @@ static void DrawTrainingPlanet(int width, int height)
 
     // Green atmospheric glow
     DrawCircleGradient(
-        (int)x, (int)y,
+        (Vector2){(int)x, (int)y},
         radius * 2.7f,
         (Color){0, 255, 110, 65},
         (Color){0, 120, 65, 0});
 
     DrawCircleGradient(
-        (int)x, (int)y,
+        (Vector2){(int)x, (int)y},
         radius * 1.8f,
         (Color){25, 255, 125, 45},
         (Color){0, 100, 50, 0});
@@ -308,7 +298,8 @@ static void DrawTrainingPlanet(int width, int height)
 
     // Planet body
     DrawCircleGradient(
-        (int)x, (int)y, radius,
+        (Vector2){(int)x, (int)y},
+        radius,
         (Color){50, 190, 100, 255},
         (Color){3, 35, 30, 255});
 
@@ -351,8 +342,7 @@ static void DrawTrainingPlanet(int width, int height)
         y + sinf(orbitAngle) * radius * 0.48f};
 
     DrawCircleGradient(
-        (int)satellite.x,
-        (int)satellite.y,
+        (Vector2){(int)satellite.x, (int)satellite.y},
         12,
         (Color){100, 255, 175, 150},
         (Color){100, 255, 175, 0});
@@ -376,13 +366,13 @@ static void DrawBattlefieldSun(int width, int height)
     radius *= pulse;
 
     DrawCircleGradient(
-        (int)x, (int)y,
+        (Vector2){(int)x, (int)y},
         radius * 4.5f,
         (Color){255, 135, 15, 50},
         (Color){255, 100, 10, 0});
 
     DrawCircleGradient(
-        (int)x, (int)y,
+        (Vector2){(int)x, (int)y},
         radius * 2.5f,
         (Color){255, 190, 35, 75},
         (Color){255, 110, 10, 0});
@@ -406,7 +396,8 @@ static void DrawBattlefieldSun(int width, int height)
     }
 
     DrawCircleGradient(
-        (int)x, (int)y, radius,
+        (Vector2){(int)x, (int)y},
+        radius,
         (Color){255, 240, 160, 255},
         (Color){255, 105, 20, 255});
 
@@ -429,13 +420,13 @@ static void DrawApocalypsePlanet(int width, int height)
 
     // Crimson atmosphere
     DrawCircleGradient(
-        (int)x, (int)y,
+        (Vector2){(int)x, (int)y},
         radius * 2.8f,
         (Color){255, 20, 45, 75},
         (Color){150, 0, 25, 0});
 
     DrawCircleGradient(
-        (int)x, (int)y,
+        (Vector2){(int)x, (int)y},
         radius * 1.8f,
         (Color){255, 45, 35, 65},
         (Color){130, 5, 20, 0});
@@ -467,7 +458,8 @@ static void DrawApocalypsePlanet(int width, int height)
 
     // Destroyed planet
     DrawCircleGradient(
-        (int)x, (int)y, radius,
+        (Vector2){(int)x, (int)y},
+        radius,
         (Color){135, 25, 40, 255},
         (Color){15, 3, 15, 255});
 
@@ -518,7 +510,7 @@ static void DrawApocalypsePlanet(int width, int height)
     float flareY = y + sinf(time * 1.2f) * radius * 0.25f;
 
     DrawCircleGradient(
-        (int)flareX, (int)flareY,
+        (Vector2){(int)flareX, (int)flareY},
         radius * 0.22f,
         (Color){255, 100, 25, 100},
         (Color){255, 40, 20, 0});
@@ -539,8 +531,7 @@ static void DrawGalaxyShip(float x, float y,
 
     // Engine glow
     DrawCircleGradient(
-        (int)(x - scale),
-        (int)y,
+        (Vector2){(int)(x - scale), (int)y},
         scale * 1.8f,
         ColorAlpha(engineColor, 0.42f),
         ColorAlpha(engineColor, 0.0f));

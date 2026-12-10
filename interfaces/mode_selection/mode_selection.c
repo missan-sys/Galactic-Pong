@@ -1,3 +1,4 @@
+
 #include "mode_selection.h"
 #include "colors.h"
 
@@ -58,8 +59,7 @@ static void DrawHangarAtmosphere(void)
                       0.012f * sinf(time * 1.1f + i * 0.6f);
 
         DrawCircleGradient(
-            width / 2,
-            height * 0.43f,
+            (Vector2){width / 2.0f, height * 0.43f},
             radius,
             ColorAlpha(COLOR_INTERFACE_CYAN, alpha),
             (Color){3, 7, 20, 0});
@@ -67,16 +67,14 @@ static void DrawHangarAtmosphere(void)
 
     // Left energy illumination
     DrawCircleGradient(
-        width * 0.12f,
-        height * 0.38f,
+        (Vector2){width * 0.12f, height * 0.38f},
         height * 0.55f,
         ColorAlpha(COLOR_INTERFACE_CYAN, 0.12f),
         (Color){3, 7, 20, 0});
 
     // Right energy illumination
     DrawCircleGradient(
-        width * 0.88f,
-        height * 0.38f,
+        (Vector2){width * 0.88f, height * 0.38f},
         height * 0.55f,
         ColorAlpha(COLOR_INTERFACE_PURPLE, 0.13f),
         (Color){3, 7, 20, 0});
@@ -328,16 +326,14 @@ static void DrawModeLighting(int selectedMode)
 
     // Solo side lighting
     DrawCircleGradient(
-        (int)(width * 0.28f),
-        (int)(height * 0.56f),
+        (Vector2){width * 0.28f, height * 0.56f},
         height * 0.42f,
         ColorAlpha(COLOR_INTERFACE_CYAN, leftAlpha * pulse),
         (Color){2, 7, 20, 0});
 
     // Multiplayer side lighting
     DrawCircleGradient(
-        (int)(width * 0.72f),
-        (int)(height * 0.56f),
+        (Vector2){width * 0.72f, height * 0.56f},
         height * 0.42f,
         ColorAlpha(COLOR_INTERFACE_ORANGE_ALT, rightAlpha * pulse),
         (Color){2, 7, 20, 0});

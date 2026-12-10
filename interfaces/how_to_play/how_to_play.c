@@ -46,8 +46,7 @@ static void DrawTrainingAtmosphere(void)
         float alpha = 0.025f + 0.012f * sinf(time * 1.2f + i);
 
         DrawCircleGradient(
-            width / 2,
-            height / 2,
+            (Vector2){width / 2, height / 2},
             radius,
             ColorAlpha(COLOR_INTERFACE_CYAN, alpha),
             (Color){5, 10, 25, 0});
@@ -55,15 +54,13 @@ static void DrawTrainingAtmosphere(void)
 
     // Side energy halos
     DrawCircleGradient(
-        width * 0.08f,
-        height * 0.48f,
+        (Vector2){width * 0.08f, height * 0.48f},
         height * 0.48f,
         ColorAlpha(COLOR_INTERFACE_CYAN, 0.13f),
         (Color){5, 10, 25, 0});
 
     DrawCircleGradient(
-        width * 0.92f,
-        height * 0.48f,
+        (Vector2){width * 0.92f, height * 0.48f},
         height * 0.48f,
         ColorAlpha(COLOR_INTERFACE_PURPLE, 0.12f),
         (Color){5, 10, 25, 0});

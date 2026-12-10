@@ -1,4 +1,3 @@
-
 #include "pause.h"
 #include "colors.h"
 
@@ -142,16 +141,18 @@ static void DrawPauseBackground(GameScreen screen)
 
     // Main atmospheric glow
     DrawCircleGradient(
-        width / 2,
-        height / 2,
+        (Vector2){
+            width / 2.0f,
+            height / 2.0f},
         (float)height * 0.75f,
         ColorAlpha(accent, 0.13f),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
 
     // Secondary atmospheric glow
     DrawCircleGradient(
-        width / 2,
-        height / 2,
+        (Vector2){
+            width / 2.0f,
+            height / 2.0f},
         (float)height * 0.42f,
         ColorAlpha(secondary, 0.08f),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
@@ -297,7 +298,7 @@ static void DrawPausePanel(Rectangle panel, Color accent)
         ColorAlpha(COLOR_INTERFACE_PANEL_DARK, 0.97f));
 
     // Main border
-    DrawRectangleRoundedLines(
+    DrawRectangleRoundedLinesEx(
         panel,
         0.08f,
         12,
@@ -305,7 +306,7 @@ static void DrawPausePanel(Rectangle panel, Color accent)
         ColorAlpha(accent, 0.65f + pulse * 0.20f));
 
     // Inner border
-    DrawRectangleRoundedLines(
+    DrawRectangleRoundedLinesEx(
         (Rectangle){
             panel.x + 7,
             panel.y + 7,
@@ -437,7 +438,7 @@ static void DrawPauseButton(
         background);
 
     // Button border
-    DrawRectangleRoundedLines(
+    DrawRectangleRoundedLinesEx(
         button,
         0.16f,
         10,

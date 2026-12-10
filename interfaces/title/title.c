@@ -1,4 +1,3 @@
-
 #include "title.h"
 #include "colors.h"
 
@@ -22,24 +21,27 @@ static void DrawSpaceNebula(int screenWidth, int screenHeight)
 
     // Purple nebula - left side
     DrawCircleGradient(
-        (int)(screenWidth * 0.18f + sinf(time * 0.12f) * 20),
-        (int)(screenHeight * 0.42f),
+        (Vector2){
+            screenWidth * 0.18f + sinf(time * 0.12f) * 20.0f,
+            screenHeight * 0.42f},
         screenWidth * 0.30f,
         ColorAlpha(COLOR_COSMIC_PURPLE, 0.20f),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
 
     // Blue nebula - right side
     DrawCircleGradient(
-        (int)(screenWidth * 0.85f + cosf(time * 0.10f) * 25),
-        (int)(screenHeight * 0.30f),
+        (Vector2){
+            screenWidth * 0.85f + cosf(time * 0.10f) * 25.0f,
+            screenHeight * 0.30f},
         screenWidth * 0.28f,
         ColorAlpha(COLOR_NEON_BLUE, 0.19f),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
 
     // Central violet atmospheric cloud
     DrawCircleGradient(
-        (int)(screenWidth * 0.52f),
-        (int)(screenHeight * 0.52f),
+        (Vector2){
+            screenWidth * 0.52f,
+            screenHeight * 0.52f},
         screenWidth * 0.36f,
         ColorAlpha(COLOR_VOID_PURPLE, 0.15f),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
@@ -64,8 +66,7 @@ static void DrawSpaceNebula(int screenWidth, int screenHeight)
                                : COLOR_NEON_BLUE;
 
         DrawCircleGradient(
-            (int)x,
-            (int)y,
+            (Vector2){x, y},
             radius,
             ColorAlpha(cloudColor, 0.10f),
             ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
@@ -90,8 +91,7 @@ static void DrawDistantPlanet(int screenWidth, int screenHeight)
 
     // Atmospheric glow
     DrawCircleGradient(
-        (int)center.x,
-        (int)center.y,
+        center,
         radius * 1.75f,
         ColorAlpha(COLOR_NEON_BLUE, 0.18f * pulse),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
@@ -117,16 +117,16 @@ static void DrawDistantPlanet(int screenWidth, int screenHeight)
 
     // Planet surface
     DrawCircleGradient(
-        (int)center.x,
-        (int)center.y,
+        center,
         radius,
         (Color){75, 65, 145, 255},
         (Color){9, 12, 40, 255});
 
     // Surface details
     DrawCircleGradient(
-        (int)(center.x - radius * 0.25f),
-        (int)(center.y - radius * 0.25f),
+        (Vector2){
+            center.x - radius * 0.25f,
+            center.y - radius * 0.25f},
         radius * 0.42f,
         ColorAlpha(COLOR_COSMIC_PURPLE, 0.35f),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
@@ -423,9 +423,8 @@ void DrawTitleScreen(const Texture2D *bgTexture)
     float titleY = screenHeight * 0.19f;
 
     DrawCircleGradient(
-        (int)centerX,
-        (int)(titleY + 50),
-        210,
+        (Vector2){centerX, titleY + 50.0f},
+        210.0f,
         ColorAlpha(COLOR_COSMIC_PURPLE, 0.15f),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
 

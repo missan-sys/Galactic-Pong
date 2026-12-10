@@ -1,4 +1,3 @@
-
 #include "gameplay.h"
 #include "colors.h"
 
@@ -66,8 +65,7 @@ static void DrawNebula(float x, float y, float radius, Color color, float phase)
     float pulse = 1.0f + sinf(time * 0.3f + phase) * 0.04f;
 
     DrawCircleGradient(
-        (int)(x + movement),
-        (int)y,
+        (Vector2){(int)(x + movement), (int)y},
         radius * pulse,
         ColorAlpha(color, 0.18f),
         ColorAlpha(color, 0.0f));
@@ -94,15 +92,13 @@ static void DrawPlanet(
     float pulse = 0.95f + Pulse(0.7f) * 0.05f;
 
     DrawCircleGradient(
-        (int)position.x,
-        (int)position.y,
+        (Vector2){(int)position.x, (int)position.y},
         radius * 2.7f,
         ColorAlpha(glowColor, 0.24f),
         ColorAlpha(glowColor, 0.0f));
 
     DrawCircleGradient(
-        (int)position.x,
-        (int)position.y,
+        (Vector2){(int)position.x, (int)position.y},
         radius * pulse,
         mainColor,
         shadowColor);
@@ -357,8 +353,7 @@ static void DrawBattleShip(
     float h = 12.0f * scale * size;
 
     DrawCircleGradient(
-        (int)(position.x - w),
-        (int)position.y,
+        (Vector2){(int)(position.x - w), (int)position.y},
         h * 1.8f,
         ColorAlpha(COLOR_INTERFACE_ORANGE, 0.30f),
         ColorAlpha(COLOR_INTERFACE_ORANGE, 0.0f));
@@ -398,8 +393,7 @@ static void DrawSpaceExplosion(
     float alpha = 1.0f - progress;
 
     DrawCircleGradient(
-        (int)center.x,
-        (int)center.y,
+        (Vector2){(int)center.x, (int)center.y},
         radius * 1.8f,
         ColorAlpha(COLOR_INTERFACE_ORANGE, alpha * 0.35f),
         ColorAlpha(COLOR_INTERFACE_ORANGE, 0.0f));
@@ -451,8 +445,7 @@ static void DrawAlienMonster(
     center.y += hover;
 
     DrawCircleGradient(
-        (int)center.x,
-        (int)center.y,
+        (Vector2){(int)center.x, (int)center.y},
         bodyRadius * 2.2f,
         ColorAlpha(bodyColor, 0.17f),
         ColorAlpha(bodyColor, 0.0f));
@@ -496,8 +489,7 @@ static void DrawAlienMonster(
 
     // Main body
     DrawCircleGradient(
-        (int)center.x,
-        (int)center.y,
+        (Vector2){(int)center.x, (int)center.y},
         bodyRadius,
         bodyColor,
         COLOR_SPACE_BLACK);
@@ -728,15 +720,13 @@ static void DrawBattleBackground(void)
     float sunRadius = height * 0.075f;
 
     DrawCircleGradient(
-        (int)sun.x,
-        (int)sun.y,
+        (Vector2){(int)sun.x, (int)sun.y},
         sunRadius * 4.5f,
         ColorAlpha(COLOR_STELLAR_GOLD, 0.22f),
         ColorAlpha(COLOR_STELLAR_GOLD, 0.0f));
 
     DrawCircleGradient(
-        (int)sun.x,
-        (int)sun.y,
+        (Vector2){(int)sun.x, (int)sun.y},
         sunRadius,
         COLOR_STELLAR_GOLD,
         COLOR_INTERFACE_ORANGE);
@@ -1280,8 +1270,8 @@ static void DrawScorePanel(
         10,
         ColorAlpha(COLOR_INTERFACE_PANEL, 0.94f));
 
-    // Rounded outline (5 arguments for your Raylib version)
-    DrawRectangleRoundedLines(
+    // Rounded outline with custom thickness (Raylib 6.2)
+    DrawRectangleRoundedLinesEx(
         panel,
         0.18f,
         10,
@@ -1623,7 +1613,8 @@ void DrawObstacles(const GameState *state, GameScreen screen)
     if (screen == GAMEPLAYM)
     {
         DrawCircleGradient(
-            1175, 900, 48,
+            (Vector2){1175, 900},
+            48,
             ColorAlpha(COLOR_INTERFACE_ORANGE, 0.32f),
             ColorAlpha(COLOR_INTERFACE_ORANGE, 0.0f));
 
@@ -1636,7 +1627,8 @@ void DrawObstacles(const GameState *state, GameScreen screen)
             COLOR_INTERFACE_ORANGE);
 
         DrawCircleGradient(
-            1175, 150, 48,
+            (Vector2){1175, 150},
+            48,
             ColorAlpha(COLOR_STELLAR_GOLD, 0.32f),
             ColorAlpha(COLOR_STELLAR_GOLD, 0.0f));
 

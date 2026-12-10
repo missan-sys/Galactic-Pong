@@ -77,16 +77,14 @@ static void DrawEndBackground(bool victory)
 
     // Main atmospheric glow
     DrawCircleGradient(
-        width / 2,
-        height / 2,
+        (Vector2){width / 2.0f, height / 2.0f},
         (float)height * 0.72f,
         ColorAlpha(accent, 0.18f),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
 
     // Secondary glow
     DrawCircleGradient(
-        width / 2,
-        height / 2,
+        (Vector2){width / 2.0f, height / 2.0f},
         (float)height * 0.42f,
         ColorAlpha(secondary, 0.09f),
         ColorAlpha(COLOR_DEEP_SPACE, 0.0f));
@@ -240,7 +238,7 @@ static void DrawEndPanel(
         ColorAlpha(COLOR_INTERFACE_PANEL_DARK, 0.97f));
 
     // Main border
-    DrawRectangleRoundedLines(
+    DrawRectangleRoundedLinesEx(
         panel,
         0.08f,
         12,
@@ -248,7 +246,7 @@ static void DrawEndPanel(
         ColorAlpha(accent, 0.65f + pulse * 0.20f));
 
     // Inner border
-    DrawRectangleRoundedLines(
+    DrawRectangleRoundedLinesEx(
         (Rectangle){
             panel.x + 7,
             panel.y + 7,
